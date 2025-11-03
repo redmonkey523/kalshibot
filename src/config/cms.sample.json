@@ -1,0 +1,55 @@
+{
+  "faq": [
+    {
+      "id": "coverage",
+      "question": "What markets does Calshi Bot cover?",
+      "answer": "We start with Calshi macro events — jobs, CPI, rate decisions — and expand with high-signal models for seasonal trades."
+    },
+    {
+      "id": "preorder",
+      "question": "What does the Founders Preorder include?",
+      "answer": "Lifetime pricing lock, concierge onboarding, and early beta access to automation recipes and signal breakdowns."
+    },
+    {
+      "id": "ethics",
+      "question": "Is this investment advice?",
+      "answer": "No. We surface data-driven probabilities so you can make an informed decision. Always invest within your risk tolerance."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Morgan H.",
+      "role": "Quant PM",
+      "quote": "The streak tracking alone changed how my team manages exposure. It keeps me disciplined."
+    },
+    {
+      "name": "Priya S.",
+      "role": "Independent trader",
+      "quote": "I’ve tried every prediction market tool — this is the first that feels built for serious operators."
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Signals validated",
+      "value": "47"
+    },
+    {
+      "label": "Beta users",
+      "value": "320"
+    },
+    {
+      "label": "Average EV uplift",
+      "value": "+23%"
+    }
+  ],
+  "pricing": {
+    "msrp": 599,
+    "founders": 349,
+    "benefits": [
+      "Lifetime price lock",
+      "Automation recipes",
+      "Concierge onboarding",
+      "Private trader community"
+    ]
+  }
+}

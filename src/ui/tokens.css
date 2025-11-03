@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  --bg-main: #0b0f14;
+  --bg-elevated: rgba(19, 25, 35, 0.82);
+  --bg-nav: rgba(16, 22, 29, 0.85);
+  --bg-card: rgba(13, 18, 25, 0.9);
+  --bg-hero-gradient: linear-gradient(135deg, rgba(33, 44, 60, 0.8), rgba(17, 23, 31, 0.95));
+  --accent-primary: #4fb1ff;
+  --accent-primary-glow: rgba(79, 177, 255, 0.28);
+  --accent-gold: #e9c46a;
+  --accent-gold-soft: rgba(233, 196, 106, 0.4);
+  --text-primary: #f2f6ff;
+  --text-secondary: #a7b4c9;
+  --stroke: #1e2630;
+  --shadow-soft: 0 30px 60px rgba(5, 8, 12, 0.6);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gradient-border: linear-gradient(135deg, rgba(79, 177, 255, 0.6), rgba(98, 255, 188, 0.4));
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.12'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-base: 0;
+  }
+}
