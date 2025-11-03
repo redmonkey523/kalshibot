@@ -1,0 +1,182 @@
+Single-Agent Prompt (copy–paste)
+You are a senior frontend specialist wearing three hats at once:
+CRO/UX polish · QA & instrumentation · Performance & accessibility.
+Objective: Upgrade the Calshi Bot preorder funnel UI (no backend) to feel premium and convert strongly to “Founders Preorder,” while remaining ethical (no fake timers/counts, no near-miss manipulation, clear odds & disclosures).
+Inputs (read/modify):
+
+
+Canvas page: Calshi Bot — Preorder Funnel (dark, Mobile-first) (React + Tailwind + shadcn/ui + Framer Motion)
+
+
+src/ui/ParticleBackground.tsx (my background particles; use this file)
+
+
+src/ui/tokens.css (palette CSS vars)
+
+
+src/config/variants.ts (A/B toggles: headlines, CTAs, countdown, social proof)
+
+
+src/config/cms.sample.json (FAQ, testimonials, pricing text knobs)
+
+
+src/lib/analytics.ts (no-op GA4/Pixel bridge with a queue + ready())
+
+
+src/tests/smoke.test.ts (unit/smoke scaffolding)
+
+
+Zero-CDN policy: Inline SVG icons only. No external icon fetches. Keep added deps ≤25KB (ideally 0).
+
+Tasks
+1) Premium visual pass (ethical)
+
+
+Dark fintech foundation (#0B0F14 / #10161D), 1px strokes #1E2630, radii 12–16, soft shadows, subtle grain.
+
+
+Glassy sticky nav; gradient borders; shimmering primary buttons; metallic gold founders badge.
+
+
+Hero: angled phone mock with streak ring + spin preview; gentle parallax, reduced with prefers-reduced-motion.
+
+
+Put payout/credit chips near CTAs (salience). Keep streak framing (loss aversion) + goal-gradient feel.
+
+
+Maintain A/B toggles via variants.ts (headline/CTA/countdown/social proof).
+
+
+2) Demo strip & micro-behaviors
+
+
+Amount chips (10/25/50) update EV meter; clamp probability bar to 2–98%.
+
+
+“Demo only—no real orders.” helper. Remember last chip via sessionStorage (commitment/consistency).
+
+
+Proper focus rings, ARIA labels on chips, CTAs, FAQ.
+
+
+3) Conversion section
+
+
+“Founders Preorder” tile: MSRP struck, %-off badge (metallic gold), benefits list with ticks.
+
+
+Trust row (secure/refresh/limited wave) + optional countdown (if enabled). No fake urgency.
+
+
+Waitlist email form remains.
+
+
+4) Analytics & events (lightweight, no SDK)
+Implement in src/lib/analytics.ts:
+
+
+track(name, payload) that queues events until ready(); then flushes to window.dataLayer + fbq (if present); dev logs in non-prod.
+Fire these events:
+
+
+view_item on initial render; scroll_30 once on 30% scroll;
+
+
+cta_click_preorder & begin_checkout on primary CTAs;
+
+
+generate_lead on email submits; faq_open once per item;
+
+
+demo_interaction on amount chip taps;
+
+
+purchase on preorder success (placeholder).
+
+
+5) Tests & runtime guards
+
+
+Smoke (console.assert): computeProbWidth clamps [2..98] and 0.5→50; EV mapping exists for 10/25/50; countdown end is future if enabled; ParticleBackground returns an element.
+
+
+Unit tests (src/tests/): computeProbWidth, formatCountdown(diffMs), analytics queue (stores pre-ready(); flushes on ready()).
+
+
+6) Performance & a11y
+
+
+CLS ≤ 0.02; lazy any non-critical visuals; avoid heavy libs.
+
+
+WCAG AA contrast; reduced-motion support; tab order clean.
+
+
+No external icon/CDN requests on cold load.
+
+
+
+Deliverables
+
+
+Updated, polished page (premium visuals, ethical cues).
+
+
+Events wired with lightweight analytics bridge + ready() queue.
+
+
+Smoke + unit tests passing.
+
+
+CHANGELOG.md with a brief “Why this converts better.”
+
+
+
+Acceptance Criteria
+
+
+Lighthouse Mobile: Perf ≥ 90, A11y ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
+
+
+Keyboard navigation works across nav/CTAs/demo/FAQ.
+
+
+scroll_30/CTA/FAQ/demo events fire exactly once per intended interaction.
+
+
+No icon CDN requests; bundle remains lean.
+
+
+No deceptive timers/near-miss behavior; disclosures visible.
+
+
+
+One-Agent File Kit (includes your particles)
+Grab this zip and drop contents into your project:
+Download: calshi-preorder-single-agent-kit.zip
+What’s inside:
+
+
+src/ui/ParticleBackground.tsx — your background particles (from your upload)
+
+
+src/ui/tokens.css — palette CSS vars
+
+
+src/config/variants.ts — central A/B toggles
+
+
+src/config/cms.sample.json — editable FAQs/testimonials/pricing
+
+
+src/lib/analytics.ts — event queue + GA4/Pixel bridges (no-op safe)
+
+
+src/tests/smoke.test.ts — minimal tests scaffold
+
+
+README_SINGLE_AGENT.md — the same consolidated prompt
+
+
+
+Want me to also generate a CHANGELOG.md template + a tiny Style Guide (spacing scale, radii, shadows, type sizes) in this kit? 
